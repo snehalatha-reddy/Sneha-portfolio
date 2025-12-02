@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yarappagari Snehalatha Reddy - Portfolio</title>
+    <meta name="description" content="Personal Portfolio of Yarappagari Snehalatha Reddy - Software Developer">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --background: #1a1a1a;
+            --foreground: #ffffff;
+            --card: #2a2a2a;
+            --primary: #7AE2CF;
+            --secondary: #077A7D;
+            --navy: #06202B;
+            --accent: #7AE2CF;
+            --muted: #404040;
+            --border: #404040;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--background);
+            color: var(--foreground);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        .titleFont {
+            font-family: 'Dancing Script', cursive;
+        }
+         
+
+        .bodyFont {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            height: 100vh;
+            width: 280px;
+            background: rgba(42, 42, 42, 0.95);
+            backdrop-filter: blur(10px);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            z-index: 1000;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .profile-section {
+            text-align: center;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 20px;
+        }
+
+        .profile-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 4px solid var(--primary);
+            margin: 0 auto 15px;
+            overflow: hidden;
+        }
+
+        .profile-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-name {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: var(--foreground);
+            margin-bottom: 15px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            color: #077A7D;
+            
+        }
+
+        .social-link {
+            width: 35px;
+            height: 35px;
+            background: var(--card);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: var(--primary);
+            color: var(--navy);
+            transform: scale(1.1);
+        }
+
+        .nav-menu {
+            flex: 1;
+        }
+
+        .nav-item {
+            display: block;
+            width: 100%;
+            padding: 12px 16px;
+            margin: 5px 0;
+            background: transparent;
+            border: none;
+            color: var(--foreground);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            background: rgba(122, 226, 207, 0.2);
+            color: var(--primary);
+            border-left: 4px solid var(--primary);
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 280px;
+            min-height: 100vh;
+        }
+
+        .section {
+            min-height: 100vh;
+            padding: 80px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .section-content {
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .section-title {
+            font-size: 3.5em;
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--foreground);
+        }
+        @media (min-width:700px){
+            .home-section {
+            background: linear-gradient(rgba(26, 26, 26, 0.8), rgba(26, 26, 26, 0.8)), 
+                        url('profile2.jpg');
+            }
+        }
+         @media (max-width:700px){
+            .home-section {
+            background: linear-gradient(rgba(26, 26, 26, 0.8), rgba(26, 26, 26, 0.8)), 
+                        url('profile5.jpg');
+            }
+        }
+        /* Home Section */
+        .home-section {
+            background-size: cover;
+            height: 100vh;
+            background-position: center;
+            text-align: center;
+        }
+
+        .home-title {
+            font-size: 4.5em;
+            margin-bottom: 30px;
+            color: var(--foreground);
+        }
+
+        .home-tagline {
+            font-size: 1.5em;
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border);
+        }
+
+        .grid {
+            display: grid;
+            gap: 30px;
+        }
+
+        .grid-2 {
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+
+        .grid-3 {
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        }
+
+        .grid-4 {
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        }
+
+        /* About Section */
+        .about-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 20px;
+            background: rgba(42, 42, 42, 0.5);
+            border-radius: 15px;
+            margin-bottom: 15px;
+        }
+
+        .about-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(122, 226, 207, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+        }
+
+        /* Skills Section */
+        .skill-category {
+            text-align: center;
+        }
+
+        .skill-category h3 {
+            font-size: 1.3em;
+            margin-bottom: 20px;
+            color: var(--foreground);
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .skill-tag {
+            background: rgba(122, 226, 207, 0.2);
+            color: var(--primary);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            border: 1px solid rgba(122, 226, 207, 0.3);
+        }
+
+        /* Project Cards */
+        .project-card {
+            background: var(--card);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .project-content {
+            padding: 25px;
+        }
+
+        .project-title {
+            font-size: 1.3em;
+            margin-bottom: 10px;
+            color: var(--foreground);
+        }
+
+        .project-description {
+            color: var(--primary);
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .tech-tag {
+            background: rgba(7, 122, 125, 0.2);
+            color: var(--secondary);
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8em;
+        }
+
+        .project-links {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            font-size: 0.9em;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--navy);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(122, 226, 207, 0.3);
+        }
+
+        /* Contact Form */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--foreground);
+            font-weight: 500;
+        }
+
+        .form-input,
+        .form-textarea {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(42, 42, 42, 0.5);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--foreground);
+            font-family: inherit;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(122, 226, 207, 0.2);
+        }
+
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* Mobile Responsive */
+        .mobile-menu-btn {
+            display: none;
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1001;
+            background: var(--card);
+            border: 1px solid var(--border);
+            color: var(--foreground);
+            padding: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .navbar {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+
+            .navbar.open {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .section {
+                padding: 60px 20px;
+            }
+
+            .section-title {
+                font-size: 2.5em;
+            }
+
+            .home-title {
+                font-size: 2.8em;
+            }
+
+            .home-tagline {
+                font-size: 1.2em;
+            }
+
+            .grid-2,
+            .grid-3,
+            .grid-4 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .section-title {
+                font-size: 2em;
+            }
+
+            .home-title {
+                font-size: 2.2em;
+            }
+
+            .card {
+                padding: 20px;
+            }
+        }
+        
+        /* Hide sections by default */
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: flex;
+        }
+        .icon {
+            width: 100px; /* Adjust size as needed */
+            height: 100px; /* Adjust size as needed */
+            fill: white; /* Icon color */
+            margin: 5px; /* Space between icons */
+        }
+    </style>
+</head>
+<body>
+    <!-- Mobile Menu Button -->
+    <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="profile-section">
+            <div class="profile-img">
+                <img src="profile1.jpg" alt="Yarappagari Snehalatha Reddy">
+            </div>
+            <div class="profile-name titleFont">Yarappagari Snehalatha Reddy</div>
+            <div class="social-links">
+                <a href="https://www.linkedin.com/in/ysnehalathareddy200517/" target="_blank" class="social-link" title="LinkedIn">  <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path d="M22.225 0h-20.45C.995 0 0 .995 0 2.225v19.55C0 23.005.995 24 2.225 24h20.45C23.005 24 24 23.005 24 22.225v-19.55C24 .995 23.005 0 22.225 0zM7.1 20.452H3.6V9h3.5v11.452zm-1.75-12.9c-1.1 0-1.9-.8-1.9-1.9 0-1.1.8-1.9 1.9-1.9 1.1 0 1.9.8 1.9 1.9 0 1.1-.8 1.9-1.9 1.9zm15.1 12.9h-3.5v-5.9c0-1.4-.5-2.4-1.7-2.4-.9 0-1.4.6-1.6 1.2-.1.2-.1.5-.1.8v6.3h-3.5s.1-10.2 0-11.2h3.5v1.6c.5-.8 1.4-1.9 3.4-1.9 2.5 0 4.4 1.6 4.4 5.1v6.4z"/>
+            </svg></a>
+                <a href="https://github.com/snehalatha-reddy" target="_blank" class="social-link" title="GitHub">  <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path d="M12 .297c-6.627 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.565 21.1 24 16.602 24 12c0-6.627-5.373-12-12-12z"/>
+            </svg>       </a>
+            </div>
+        </div>
+        <div class="nav-menu">
+            <a href="#" class="nav-item active" onclick="showSection('home', this)">🏠 Home</a>
+            <a href="#" class="nav-item" onclick="showSection('about', this)">👤 About</a>
+            <a href="#" class="nav-item" onclick="showSection('skills', this)">🛠️ Skills</a>
+            <a href="#" class="nav-item" onclick="showSection('internships', this)">💼 Internships</a>
+            <a href="#" class="nav-item" onclick="showSection('workshops', this)">🎓  Workshops</a>
+            <a href="#" class="nav-item" onclick="showSection('projects', this)">🚀 Projects</a>
+            <a href="#" class="nav-item" onclick="showSection('certifications', this)">📜 Certifications</a>
+            <a href="#" class="nav-item" onclick="showSection('resume', this)">📄 Resume</a>
+            <a href="#" class="nav-item" onclick="showSection('contact', this)">📬 Contact</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Section -->
+        <section id="home" class="section active home-section">
+            <div class="section-content">
+                <h1 class="home-title titleFont">Yarappagari Snehalatha Reddy</h1>
+                <p class="home-tagline bodyFont">"Crafting Code with Creativity, Powering Ideas with Technology."</p>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section">
+            <div class="section-content">
+                <h2 class="section-title titleFont">About Me</h2>
+                <div class="card">
+                    <p style="text-align: center; font-size: 1.2em; margin-bottom: 40px; color: var(--primary);">
+                        Computer Science student passionate about building real-world tech solutions.
+Focused on learning, problem-solving, and creating impact through innovation.
+                    </p>
+                    <div class="grid grid-2">
+                        <div class="about-item">
+                            <div class="about-icon">🎓</div>
+                            <div>
+                                <strong>Degree:</strong><br>
+                                B.Tech in Computer Science Engineering<br>
+                                <small>Sri Venkateswara College of Engineering</small>
+                            </div>
+                        </div>
+                        <div class="about-item">
+                            <div class="about-icon">📧</div>
+                            <div>
+                                <strong>Email:</strong><br>
+                                ysnehalathareddy17@gmail.com
+                            </div>
+                        </div>
+                       
+                        <div class="about-item">
+                            <div class="about-icon">🏠</div>
+                            <div>
+                                <strong>Location:</strong><br>
+                                Tirupathi, Andhra Pradesh
+                            </div>
+                        </div>
+                        <div class="about-item">
+                            <div class="about-icon">🗓️</div>
+                            <div>
+                                <strong>Date of Birth:</strong><br>
+                                January 17, 2005 
+                            </div>
+                        </div>
+                        <div class="about-item">
+                            <div class="about-icon">💡</div>
+                            <div>
+                                <strong>Interests:</strong><br>
+                                Web Development, Vedio Editing, Content Creation
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="section">
+            <div class="section-content">
+                <h2 class="section-title titleFont">Skills & Expertise</h2>
+                <div class="grid grid-4">
+                    <div class="card skill-category">
+                        <h3 class="titleFont">Frontend</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">HTML</span>
+                            <span class="skill-tag">CSS</span>
+                            <span class="skill-tag">JavaScript</span>
+                            <span class="skill-tag">Bootstrap</span>
+                            <span class="skill-tag">React.js</span>
+                            <span class="skill-tag">Figma</span>
+                        </div>
+                    </div>
+                    <div class="card skill-category">
+                        <h3 class="titleFont">Backend</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Node.js</span>
+                            <span class="skill-tag">Basic Java</span>
+                            <span class="skill-tag">Basic DSA</span>
+                            <span class="skill-tag">Python</span>
+                            <span class="skill-tag">Express.js</span>
+                        </div>
+                    </div>
+                    <div class="card skill-category">
+                        <h3 class="titleFont">Database</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">MySQL</span>
+                            <span class="skill-tag">Basic MongoDB</span>
+                        </div>
+                    </div>
+                    <div class="card skill-category">
+                        <h3 class="titleFont">Tools</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Git</span>
+                            <span class="skill-tag">VS Code</span>
+                            <span class="skill-tag">Power BI</span>
+                            <span class="skill-tag">MS Office</span>
+                            <span class="skill-tag">Cursor, Render, Replit, Vercel, Netlify</span>
+                            <span class="skill-tag">Chat GPT</span>
+                        </div>
+                    </div>
+                    <div class="card skill-category">
+                        <h3 class="titleFont">Creative</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Basic Video Editing</span>
+                            <span class="skill-tag">Basic Photo Editing</span>
+                        </div>
+                    </div>
+                    <div class="card skill-category">
+                        <h3 class="titleFont">Others</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Team Work</span>
+                            <span class="skill-tag">Communication</span>
+                            <span class="skill-tag">Multi-tasker</span>
+                            <span class="skill-tag">Creativ thinker</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Internships Section -->
+        <section id="internships" class="section">
+            <div class="section-content">
+                <h2 class="section-title titleFont">Internships</h2>
+                <div class="grid grid-3">
+                    <div class="card">
+                        <h3 class="project-title titleFont">Teaching Assistent</h3>
+                        <p style="color: var(--primary); margin-bottom: 10px;"><strong>NxtWave</strong></p>
+                        <p style="color: var(--muted); margin-bottom: 15px; font-size: 0.9em;">📅 September 2024 - Present</p>
+                        <p class="project-description">Guided students in understanding core programming concepts, debugging, and completing assignments efficiently.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Web Developemnt</span>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3 class="project-title titleFont">Python Developer Virtual Intenship 6.0</h3>
+                        <p style="color: var(--primary); margin-bottom: 10px;"><strong>Infosys Springboard</strong></p>
+                        <p style="color: var(--muted); margin-bottom: 15px; font-size: 0.9em;">📅 October 2025 - December 2025</p>
+                        <p class="project-description">Completed real-time projects focusing on Python programming, problem-solving, and software development best practices.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">Agile Model</span>
+                            <span class="tech-tag">Git</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Workshops Section -->
+        <section id="workshops" class="section">
+            <div class="section-content">
+                <h2 class="section-title titleFont">Workshops & Hackathon</h2>
+                <div class="grid grid-2">
+                    <div class="card">
+                        <h3 class="project-title titleFont"></h3>
+                        <p style="color: var(--primary); margin-bottom: 10px;"><strong>Generative AI Mastery Workshop</strong></p>
+                        <p style="color: var(--muted); margin-bottom: 15px; font-size: 0.9em;">📅 15 September 2025</p>
+                        <p class="project-description">Intensive 6 Hour workshop covering about MCP servers, LLM models and developed a project related to it</p>
+                    </div>
+                    <div class="card">
+                        <h3 class="project-title titleFont">Adobe India Hackathon</h3>
+                        <p style="color: var(--primary); margin-bottom: 10px;"><strong>Adobe</strong></p>
+                        <p style="color: var(--muted); margin-bottom: 15px; font-size: 0.9em;">📅 July 2025</p>
+                        <p class="project-description">Participated in Quiz</p>
+                    </div>                   
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="section">
+            <div class="section-content">
+                <h2 class="section-title titleFont">Projects</h2>
+                <div class="grid grid-2">
+                    <div class="project-card">
+                        <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=500&h=300&fit=crop" alt="Smart Grievance system" class="project-image">
+                        <div class="project-content">
+                            <h3 class="project-title titleFont">Smart Grievance system</h3>
+                            <p class="project-description">Developed a web-based platform for the Panchayat Raj department that enables citizens to post complaints and allows government 
+officials to view and resolve them through a secure login system.  
+                            </p><p>Appreciated by the Divisional Level Panchayat Raj Officer (DLPO) and awarded a certificate of appreciation for innovation. </p>
+                            <div class="project-tech">
+                                <span class="tech-tag">HTML</span>
+                                <span class="tech-tag">CSS</span>
+                                <span class="tech-tag">React</span>
+                                <span class="tech-tag">Node</span>
+                                <span class="tech-tag">SQL</span>
+                                <span class="tech-tag">Bootstrap</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="https://github.com/snehalatha-reddy/complaints" target="_blank" class="btn btn-outline">🔗 GitHub</a>
+                                <a href="https://ecommerce-demo.com" target="_blank" class="btn btn-primary">🚀 Live Demo</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=500&h=300&fit=crop" alt="Portfolio Project" class="project-image">
+                        <div class="project-content">
+                            <h3 class="project-title titleFont">Portfolio Website</h3>
+                            <p class="project-description">A responsive personal portfolio website showcasing projects, skills, and professional experience.</p>
+                            <div class="project-tech">
+                                <span class="tech-tag">HTML</span>
+                                <span class="tech-tag">CSS</span>
+                                <span class="tech-tag">JavaScript</span>
+                                <span class="tech-tag">Bootstrap</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="https://github.com/snehalatha-reddy/Sneha-portfolio" target="_blank" class="btn btn-outline">🔗 GitHub</a>
+                                <a href="https://portfolio-demo.com" target="_blank" class="btn btn-primary">🚀 Live Demo</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <img src="https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=500&h=300&fit=crop" alt="Bill Generator" class="project-image">
+                        <div class="project-content">
+                            <h3 class="project-title titleFont">Bill Generator</h3>
+                            <p class="project-description">Built a web application that dynamically calculates and generates printable bills</p><p>
+Automated total cost calculation and tax inclusion</p>
+<p>Added download/print functionality for easy user access. .</p>
+                            <div class="project-tech">
+                                <span class="tech-tag">React.js</span>
+                                <span class="tech-tag">Node.js</span>
+                                <span class="tech-tag">SQL</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="https://github.com/snehalatha-reddy/billgen" target="_blank" class="btn btn-outline">🔗 GitHub</a>
+                                <a href="https://taskmanager-demo.com" target="_blank" class="btn btn-primary">🚀 Live Demo</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=500&h=300&fit=crop" alt="House Hunt" class="project-image">
+                        <div class="project-content">
+                            <h3 class="project-title titleFont">House Hunt</h3>
+                            <p class="project-description">Developed a property listing platform to search, add, and manage rental or sale houses. Integrated search filters, CRUD operations, and user authentication. Designed a clean, mobile-friendly UI for enhanced user experience </p>
+                            <div class="project-tech">
+                                <span class="tech-tag">Node.js</span>
+                                <span class="tech-tag">React.js</span>
+                                <span class="tech-tag">Mongo DB</span>
+                                <span class="tech-tag">JavaScript</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="https://github.com/snehalatha-reddy/House-hunt" target="_blank" class="btn btn-outline">🔗 GitHub</a>
+                                <a href="https://dashboard-demo.com" target="_blank" class="btn btn-primary">🚀 Live Demo</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Certifications Section -->
+        <section id="certifications" class="section">
+            <div class="section-content">
+                <h2 class="section-title titleFont">Certificates</h2>
+                <div class="grid grid-3">
+                    <div class="project-card">
+                        <img src="https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=500&h=300&fit=crop" alt="Programming Foundations with Python Certificate" class="project-image">
+                        <div class="project-content">
+                            <h3 class="project-title titleFont">Programming Foundations with Python</h3>
+                            <p style="color: var(--muted); margin-bottom: 10px; font-size: 0.9em;">📅 June 2024</p>
+                            <p class="project-description">Completed Programming Foundations with Python certification from NxtWave, covering Python basics and problem-solving skills.</p>
+                            <a href="https://certificates.ccbp.in/academy/programming-foundations-with-python?id=YGDLMIHKSU" target="_blank" class="btn btn-primary" style="width: 100%; justify-content: center;">🔗 View Certificate</a>
+                        </div>
+                    </div>
+                     
+                        <div class="project-card">
+                        <img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=500&h=300&fit=crop" alt="Responsive Web Design using Flexbox Certificate" class="project-image">
+                        <div class="project-content">
+                            <h3 class="project-title titleFont">Responsive Web Design using Flexbox</h3>
+                            <p style="color: var(--muted); margin-bottom: 10px; font-size: 0.9em;">📅 January 2024</p>
+                            <p class="project-description">Certification in Responsive Web Design using Flexbox from NxtWave, focusing on modern CSS layouts.</p>
+                            <a href="https://certificates.ccbp.in/academy/responsive-web-design-using-flexbox?id=CJBAZYAFMT" target="_blank" class="btn btn-primary" style="width: 100%; justify-content: center;">🔗 View Certificate</a>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                    <img src="https://cdn.shopaccino.com/igmguru/products/salesforce-certified-ai-specialist-xl-152394239723432_m.jpg?v=531" alt="Salse Force Certified A.I Certification" class="project-image">
+                        <div class="project-content">
+                            <h3 class="project-title titleFont">Responsive Web Design using Flexbox</h3>
+                            <p style="color: var(--muted); margin-bottom: 10px; font-size: 0.9em;">📅 January 2024</p>
+                            <p class="project-description">Certification in Responsive Web Design using Flexbox from NxtWave, focusing on modern CSS layouts.</p>
+                            <a href="https://drive.google.com/file/d/1UMugc2bJwrnwGcqm__RrEYk4usmcEH2Z/view" target="_blank" class="btn btn-primary" style="width: 100%; justify-content: center;">🔗 View Certificate</a>
+                        </div>
+                </div>
+                   
+                    <div class="project-card">
+                        <img src="https://images.unsplash.com/photo-1627398242454-45a1465c2479?w=500&h=300&fit=crop" alt="Node.js Certificate" class="project-image">
+                        <div class="project-content">
+                            <h3 class="project-title titleFont">Node.js</h3>
+                            <p style="color: var(--muted); margin-bottom: 10px; font-size: 0.9em;">📅 May 2024</p>
+                            <p class="project-description">Certification in Node.js from NxtWave, focusing on backend development and server-side JavaScript.</p>
+                            <a href="https://certificates.ccbp.in/academy/node-js?id=OIBSYVWYBI" target="_blank" class="btn btn-primary" style="width: 100%; justify-content: center;">🔗 View Certificate</a>
+                        </div>
+                    </div>
+                   
+                    <div class="project-card">
+                        <img src="https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?w=500&h=300&fit=crop" alt="Introduction to Databases Certificate" class="project-image">
+                        <div class="project-content">
+                            <h3 class="project-title titleFont">Introduction to Databases</h3>
+                            <p style="color: var(--muted); margin-bottom: 10px; font-size: 0.9em;">📅 April 2024</p>
+                            <p class="project-description">Certification in Introduction to Databases from NxtWave, covering database concepts and SQL basics.</p>
+                            <a href="https://certificates.ccbp.in/academy/introduction-to-databases?id=NUXJQZDLJX" target="_blank" class="btn btn-primary" style="width: 100%; justify-content: center;">🔗 View Certificate</a>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=500&h=300&fit=crop" alt="Dynamic Web Application Certificate" class="project-image">
+                        <div class="project-content">
+                            <h3 class="project-title titleFont">Dynamic Web Application</h3>
+                            <p style="color: var(--muted); margin-bottom: 10px; font-size: 0.9em;">📅 March 2024</p>
+                            <p class="project-description">Certification in Dynamic Web Application from NxtWave, focusing on building interactive web apps.</p>
+                            <a href="https://certificates.ccbp.in/academy/dynamic-web-application?id=EIOICPISIP" target="_blank" class="btn btn-primary" style="width: 100%; justify-content: center;">🔗 View Certificate</a>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <img src="https://images.unsplash.com/photo-1618401471353-b98afee0b2eb?w=500&h=300&fit=crop" alt="Static Website Certificate" class="project-image">
+                        <div class="project-content">
+                            <h3 class="project-title titleFont">Static Website</h3>
+                            <p style="color: var(--muted); margin-bottom: 10px; font-size: 0.9em;">📅 February 2024</p>
+                            <p class="project-description">Certification in Static Website from NxtWave, covering HTML, CSS, and basic web design.</p>
+                            <a href="https://certificates.ccbp.in/academy/static-website?id=ZJGXLKMZYJ" target="_blank" class="btn btn-primary" style="width: 100%; justify-content: center;">🔗 View Certificate</a>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=500&h=300&fit=crop" alt="Responsive Web Design using Flexbox Certificate" class="project-image">
+                        <div class="project-content">
+                            <h3 class="project-title titleFont">Responsive Web Design using Flexbox</h3>
+                            <p style="color: var(--muted); margin-bottom: 10px; font-size: 0.9em;">📅 January 2024</p>
+                            <p class="project-description">Certification in Responsive Web Design using Flexbox from NxtWave, focusing on modern CSS layouts.</p>
+                            <a href="https://certificates.ccbp.in/academy/responsive-web-design-using-flexbox?id=CJBAZYAFMT" target="_blank" class="btn btn-primary" style="width: 100%; justify-content: center;">🔗 View Certificate</a>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=500&h=300&fit=crop" alt="Developer Foundations Certificate" class="project-image">
+                        <div class="project-content">
+                            <h3 class="project-title titleFont">Developer Foundations</h3>
+                            <p style="color: var(--muted); margin-bottom: 10px; font-size: 0.9em;">📅 December 2023</p>
+                            <p class="project-description">Certification in Developer Foundations from NxtWave, covering essential programming and development skills.</p>
+                            <a href="https://certificates.ccbp.in/academy/developer-foundations?id=JSHOBMOKZF" target="_blank" class="btn btn-primary" style="width: 100%; justify-content: center;">🔗 View Certificate</a>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=500&h=300&fit=crop" alt="XPM 4.0 Fundamentals Certificate" class="project-image">
+                        <div class="project-content">
+                            <h3 class="project-title titleFont">XPM 4.0 Fundamentals</h3>
+                            <p style="color: var(--muted); margin-bottom: 10px; font-size: 0.9em;">📅 2024</p>
+                            <p class="project-description">Certification in XPM 4.0 Fundamentals from NxtWave, covering identity and value strengths, RCA, setting priorities, IoT, and Blockchain basics.</p>
+                            <a href="https://certificates.ccbp.in/academy/xpm-4-0-fundamentals?id=VWETIORMCS" target="_blank" class="btn btn-primary" style="width: 100%; justify-content: center;">🔗 View Certificate</a>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <img src="https://images.unsplash.com/photo-1465101046530-73398c7f28ca?w=500&h=300&fit=crop" alt="Build Your Own Responsive Website Certificate" class="project-image">
+                        <div class="project-content">
+                            <h3 class="project-title titleFont">Build Your Own Responsive Website</h3>
+                            <p style="color: var(--muted); margin-bottom: 10px; font-size: 0.9em;">📅 2024</p>
+                            <p class="project-description">Certification in building responsive websites from NxtWave, focusing on hands-on web development and modern responsive design techniques.</p>
+                            <a href="https://certificates.ccbp.in/academy/build-your-own-responsive-website?id=DLKBSHOZKV" target="_blank" class="btn btn-primary" style="width: 100%; justify-content: center;">🔗 View Certificate</a>
+                        </div>
+                    </div>
+                 </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resume Section -->
+        <section id="resume" class="section">
+            <div class="section-content">
+                <h2 class="section-title titleFont">Resume</h2>
+                <div class="card bodyFont" style="max-width:900px;margin:auto;">
+                    <header style="text-align:center; margin-bottom: 24px;">
+                        <h1 style="font-size:2em; margin-bottom: 8px;">Snehalatha Reddy Yarrappagari</h1>
+                        <div style="font-size:1em;">
+                            Tirupathi, Andhra Pradesh |
+                            <a href="mailto:ysnehalathareddy17@gmail.com" style="color:var(--primary);">ysnehalathareddy17@gmail.com</a> |
+                            <a href="https://www.linkedin.com/in/ysnehalathareddy200517/" target="_blank" style="color:var(--primary);">LinkedIn</a>
+                        </div>
+                    </header>
+                    <section style="margin-bottom: 18px;">
+                        <h3 style="color:var(--primary);">Objective</h3>
+                        <p>Highly motivated undergraduate student pursuing a Bachelor's degree in Computer Science and Engineering at Sri Venkateswara College of Engineering, eager to contribute and gain experience. Proficient in technical problem-solving, teamwork, and project execution, aiming to secure a summer internship that enhances my skills and prepares me for a successful engineering career.</p>
+                    </section>
+                    <section style="margin-bottom: 18px;">
+                        <h3 style="color:var(--primary);">Education</h3>
+                        <ul style="list-style:disc inside;">
+                            <li><strong>Sri Venkateswara College of Engineering</strong> (2022-2026)<br>B.Tech in Computer Science and Engineering | CGPA: 8.7</li>
+                            <li><strong>Viswasai Junior College</strong> (2020-2022)<br>Intermediate in Maths, Physics, Chemistry | Percentage: 88%</li>
+                            <li><strong>Sri Venkateswara Childrens High School</strong> (2019-2020)<br>Secondary Education | CGPA: 10</li>
+                        </ul>
+                    </section>
+                    <section style="margin-bottom: 18px; display: flex; flex-wrap: wrap; gap: 32px;">
+                        <div style="flex:1 1 250px; min-width:220px;">
+                            <h3 style="color:var(--primary);">Technical Skills</h3>
+                            <ul style="list-style:disc inside;">
+                                <li><strong>Programming Languages:</strong> Python</li>
+                                <li><strong>Data Tools:</strong> SQL, Excel, Power BI</li>
+                                <li><strong>Software:</strong> Microsoft Office, Git, Bootstrap</li>
+                                <li><strong>Web Development:</strong> HTML, CSS, JavaScript, Node.js</li>
+                            </ul>
+                        </div>
+                        <div style="flex:1 1 250px; min-width:220px;">
+                            <h3 style="color:var(--primary);">Soft Skills</h3>
+                            <ul style="list-style:disc inside;">
+                                <li>Strong analytical and problem-solving abilities</li>
+                                <li>Effective communication and interpersonal skills</li>
+                                <li>Adaptability and willingness to learn</li>
+                                <li>Team collaboration and leadership</li>
+                            </ul>
+                        </div>
+                    </section>
+                    <section style="margin-bottom: 18px;">
+                        <h3 style="color:var(--primary);">Internship Experience</h3>
+                        <ul style="list-style:disc inside;">
+                            <li><strong>Nxtwave (Teaching Assistant)</strong> <span style="color:var(--muted);">September 2024 - present</span><br>Guided students in learning programming concepts, debugging, and completing assignments.</li>
+                            <li><strong>Infosys Spring Board – Python Developer</strong> <span style="color:var(--muted);">October 2025 - November 2025</span><br>Completed real-time projects focusing on Python programming, problem-solving, and software development best practices.</li>
+                            
+                        </ul>
+                    </section>
+                    <section style="margin-bottom: 18px;">
+                        <h3 style="color:var(--primary);">Projects</h3>
+                        <ul style="list-style:disc inside; columns:2; max-width:700px;">
+                            <li>Full Stack Web Application – Smart Public Grivence Redressal System</li>
+                            <li>Full Stack Developement – House Hunt</li>
+                            <li>Responsive Restaurant Website – Food Munch</li>
+                            <li>Wikipedia-inspired Web Page</li>
+                            <li>Todo Application – Manage tasks easily</li>
+                            <li>Weather Report Web App using API</li>
+                        </ul>
+                    </section>
+                    <section style="margin-bottom: 18px;">
+                        <h3 style="color:var(--primary);">Certifications</h3>
+                        <ul style="list-style:disc inside; columns:2; max-width:700px;">
+                            <li>Build Your Own Static Website – NxtWave</li>
+                            <li>JavaScript Essentials – NxtWave</li>
+                            <li>Programming Foundations with Python – NxtWave</li>
+                            <li>Build Your Responsive Website – NxtWave</li>
+                            <li>XPM 4.0 Fundamentals – NxtWave</li>
+                            <li>Build a Dynamic Web Application – NxtWave</li>
+                            <li>Introduction to Databases – NxtWave</li>
+                            <li>Developer Foundations (GIT, CMD) – NxtWave</li>
+                            <li>Node.js – NxtWave</li>
+                            <li>Responsive Web Design using Flexbox – NxtWave</li>
+                            <li>Static Website – NxtWave</li>
+                            <li>Dynamic Web Application – NxtWave</li>
+                        </ul>
+                    </section>
+                    <section>
+                        <h3 style="color:var(--primary);">Extra Curricular Activities</h3>
+                        <ul style="list-style:disc inside;">
+                            <li>Developed the Smart Grievance System, a digital complaint management portal for villagers, and received appreciation from DLPO for its 
+efficient design and implementation.</li>
+<li>Participated in Infosys Pragathi Cohort 5, gaining exposure to industry-relevant skills and professional development opportunities.</li>
+                            <li>Participated in Infosys drive as a student volunteer</li>
+                            <li>Member of Arts Club and Co-ordinator for many events in college</li>
+                            <li>Participated in the NXTCODE 7 under 7 challenge</li>
+
+                        </ul>
+                    </section>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section">
+            <div class="section-content">
+                <h2 class="section-title titleFont">Let's Connect</h2>
+                <div class="grid grid-2">
+                    <div class="card">
+                        <h3 class="titleFont" style="font-size: 1.8em; margin-bottom: 25px;">Send a Message</h3>
+                        <form onsubmit="handleFormSubmit(event)">
+                            <div class="form-group">
+                                <label class="form-label" for="name">Name</label>
+                                <input type="text" id="name" class="form-input" placeholder="Your Name" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="email">Email</label>
+                                <input type="email" id="email" class="form-input" placeholder="your.email@example.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="message">Message</label>
+                                <textarea id="message" class="form-textarea" placeholder="Your message here..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
+                                📤 Send Message
+                            </button>
+                        </form>
+                    </div>
+                 
+                    <div class="card">
+                        <h3 class="titleFont" style="font-size: 1.8em; margin-bottom: 25px;">Contact Information</h3>
+                        <div>
+                            <div class="about-item">
+                                <div class="about-icon">📧</div>
+                                <div>
+                                    <strong>Email</strong><br>
+                                    <a href="ysnehalathareddy17@gmail.com" style="color: var(--primary); text-decoration: none;">ysnehalathareddy17@gmail.com</a>
+                                </div>
+                            </div>
+                            <div class="about-item">
+                                <div class="about-icon iconlink"> <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path d="M22.225 0h-20.45C.995 0 0 .995 0 2.225v19.55C0 23.005.995 24 2.225 24h20.45C23.005 24 24 23.005 24 22.225v-19.55C24 .995 23.005 0 22.225 0zM7.1 20.452H3.6V9h3.5v11.452zm-1.75-12.9c-1.1 0-1.9-.8-1.9-1.9 0-1.1.8-1.9 1.9-1.9 1.1 0 1.9.8 1.9 1.9 0 1.1-.8 1.9-1.9 1.9zm15.1 12.9h-3.5v-5.9c0-1.4-.5-2.4-1.7-2.4-.9 0-1.4.6-1.6 1.2-.1.2-.1.5-.1.8v6.3h-3.5s.1-10.2 0-11.2h3.5v1.6c.5-.8 1.4-1.9 3.4-1.9 2.5 0 4.4 1.6 4.4 5.1v6.4z"/>
+            </svg></div>
+                                <div>
+                                    <strong>LinkedIn</strong><br>
+                                    <a href="https://www.linkedin.com/in/ysnehalathareddy200517/" target="_blank" style="color: var(--primary); text-decoration: none;">snehalatha linkedin</a>
+                                </div>
+                            </div>
+                            <div class="about-item">
+                                <div class="about-icon icongit"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path d="M12 .297c-6.627 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.565 21.1 24 16.602 24 12c0-6.627-5.373-12-12-12z"/>
+            </svg>    </div>
+                                <div>
+                                    <strong>GitHub</strong><br>
+                                    <a href="https://github.com/snehalatha-reddy" target="_blank" style="color: var(--primary); text-decoration: none;">snehalatha git</a>
+                                </div>
+                            </div>
+
+                            <div class="about-item">
+                                <div class="about-icon">🏠</div>
+                                <div>
+                                    <strong>Location</strong><br>
+                                    Tirupathi, Andhra Pradesh
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Navigation functionality
+        function showSection(sectionId, navItem) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => section.classList.remove('active'));
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+
+
+            // Update active nav item
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => item.classList.remove('active'));
+            navItem.classList.add('active');
+            
+            // Close mobile menu if open
+            if (window.innerWidth <= 768) {
+
+                document.getElementById('navbar').classList.remove('open');
+            }
+        }
+
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const navbar = document.getElementById('navbar');
+            navbar.classList.toggle('open');
+        }
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const navbar = document.getElementById('navbar');
+            const mobileBtn = document.querySelector('.mobile-menu-btn');
+            
+            if (window.innerWidth <= 768 && 
+                !navbar.contains(event.target) && 
+                !mobileBtn.contains(event.target)) {
+                navbar.classList.remove('open');
+            }
+        });
+
+        // Form submission
+function handleFormSubmit(event) {
+    event.preventDefault();''
+    
+    const name = document.getElementById('name').value;
+    const email = document.getElementById('email').value;
+    const message = document.getElementById('message').value;
+
+    // Create a mailto link
+    const mailtoLink = `mailto:ysnehalathareddy17@gmail.com?subject=Message from ${name}&body=Name: ${name}%0AEmail: ${email}%0AMessage: ${message}`;
+    
+    // Open the mail client
+    window.location.href = mailtoLink;
+
+    alert('Thank you for your message! I\'ll get back to you soon.');
+    
+    // Clear form
+    document.getElementById('name').value = '';
+    
+    document.getElementById('email').value = '';
+
+    document.getElementById('message').value = '';
+}
+
+
+        // Smooth scrolling and responsive adjustments
+        window.addEventListener('resize', function() {
+            if (window.innerWidth > 768) {
+                document.getElementById('navbar').classList.remove('open');
+            }
+        });
+    </script>
+</body>
+</html>
+ 
